@@ -16,3 +16,6 @@ COPY --chown=postgres:postgres ./.env /
 
 # Copy the script to create the unaccent template
 COPY ./postgres/entrypoint.sh /docker-entrypoint-initdb.d/entrypoint.sh
+
+# Normalize line endings (handles Windows CRLF)
+RUN sed -i 's/\r$//' /.env /docker-entrypoint-initdb.d/entrypoint.sh

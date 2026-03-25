@@ -26,7 +26,11 @@ clone_and_copy_modules() {
     # Clone and copy logic for enterprise repository
     if [[ $repo_type == "enterprise" ]]; then
         if [ -n "$GITHUB_USER" ] && [ -n "$GITHUB_ACCESS_TOKEN" ]; then
-            $clone_cmd --depth 1 --branch ${ODOO_TAG} --single-branch --no-tags
+            if ! $clone_cmd --depth 1 --branch ${ODOO_TAG} --single-branch --no-tags; then
+                echo "Warning: unable to clone enterprise repository. Skipping enterprise addons."
+            fi
+        else
+            echo "Warning: enterprise credentials are not configured. Skipping enterprise addons."
         fi
     else
         # Determine if any module has a true condition
@@ -44,7 +48,10 @@ clone_and_copy_modules() {
 
         # Clone the repo if should_clone is true and it's not already cloned
         if [[ $should_clone == true && ! -d "$repo_name" ]]; then
-            $clone_cmd --depth 1 --branch ${ODOO_TAG} --single-branch --no-tags
+            if ! $clone_cmd --depth 1 --branch ${ODOO_TAG} --single-branch --no-tags; then
+                echo "Warning: unable to clone $repo_url. Skipping related modules."
+                return 0
+            fi
         fi
 
         # Copy the modules if the condition is true

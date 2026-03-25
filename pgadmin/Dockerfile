@@ -27,9 +27,9 @@ COPY --chown=pgadmin:root ./.env /
 COPY ./pgadmin/start_pgadmin.sh /var/lib/pgadmin/start_pgadmin.sh
 
 # Make the script executable
-RUN chmod +x /var/lib/pgadmin/start_pgadmin.sh
+RUN sed -i 's/\r$//' /.env /var/lib/pgadmin/start_pgadmin.sh && chmod +x /var/lib/pgadmin/start_pgadmin.sh
 # Run your script
-RUN /var/lib/pgadmin/start_pgadmin.sh
+RUN bash /var/lib/pgadmin/start_pgadmin.sh
 
 # Expose the necessary port
 EXPOSE 80

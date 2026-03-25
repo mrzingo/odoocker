@@ -80,7 +80,7 @@ RUN python3 -m pip install -r /tmp/requirements.txt && \
 # Create third-party-addons directory and clone them
 COPY --chown=odoo:odoo ./odoo/clone-addons.sh /
 COPY --chown=odoo:odoo ./odoo/third-party-addons.txt /
-RUN /clone-addons.sh
+RUN sed -i 's/\r$//' /clone-addons.sh /third-party-addons.txt && chmod +x /clone-addons.sh && bash /clone-addons.sh
 
 #-----------------------#
 #       Odoo Conf       #
@@ -91,7 +91,7 @@ COPY --chown=odoo:odoo ./odoo/odoo.conf /
 COPY --chown=odoo:odoo ./odoo/odoorc.sh /
 
 # Generate odoo.conf
-RUN /odoorc.sh && chown odoo:odoo ${ODOO_RC}
+RUN sed -i 's/\r$//' /.env /odoorc.sh && chmod +x /odoorc.sh && /odoorc.sh && chown odoo:odoo ${ODOO_RC}
 
 # Switch back to odoo user
 USER odoo
